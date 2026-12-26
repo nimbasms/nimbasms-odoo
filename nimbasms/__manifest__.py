@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Nimba SMS',
-    'version': '19.0.2.3.0',
+    'version': '19.0.3.0.0',
     'category': 'Discuss/SMS',
     'summary': 'Integration with Nimba SMS using official Python SDK',
     'sequence': 100,  # Load after other SMS modules
@@ -18,7 +18,7 @@
         * Send SMS through official Nimba SMS SDK
         * Batch sending - multiple recipients in one request
         * Webhook support for delivery status callbacks
-        * Multi-tenant support with per-database configuration
+        * Signed webhooks, per-database configuration
         * Phone number validation for African countries (default: Guinea)
         * Account balance checking
 

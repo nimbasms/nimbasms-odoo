@@ -33,6 +33,11 @@ class ResCompany(models.Model):
         groups='base.group_system',
         help='Your approved sender name or short code'
     )
+    sms_nimba_webhook_secret = fields.Char(
+        string='Nimba SMS Webhook Secret',
+        groups='base.group_system',
+        help='Signs the delivery reports. Without it, every report is refused.'
+    )
 
     def _get_sms_api_class(self):
         """Return the SMS API class based on provider."""
@@ -58,6 +63,7 @@ class ResCompany(models.Model):
             'nimba_service_id': self.sms_nimba_service_id or '',
             'nimba_secret_token': self.sms_nimba_secret_token or '',
             'nimba_sender_name': self.sms_nimba_sender_name or '',
+            'nimba_webhook_secret': self.sms_nimba_webhook_secret or '',
         })
 
         # Return action to open wizard in modal

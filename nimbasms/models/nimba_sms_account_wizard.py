@@ -41,6 +41,10 @@ class SmsNimbaAccountWizard(models.TransientModel):
         required=True,
         help='Your approved sender name or short code'
     )
+    nimba_webhook_secret = fields.Char(
+        string='Webhook Secret',
+        help='Webhook secret from the Nimba SMS dashboard. Without it, delivery reports are refused.'
+    )
 
     @api.model
     def default_get(self, fields_list):
@@ -53,6 +57,7 @@ class SmsNimbaAccountWizard(models.TransientModel):
             'nimba_service_id': company.sms_nimba_service_id or '',
             'nimba_secret_token': company.sms_nimba_secret_token or '',
             'nimba_sender_name': company.sms_nimba_sender_name or '',
+            'nimba_webhook_secret': company.sms_nimba_webhook_secret or '',
         })
 
         return res
@@ -78,6 +83,7 @@ class SmsNimbaAccountWizard(models.TransientModel):
             'sms_nimba_service_id': self.nimba_service_id,
             'sms_nimba_secret_token': self.nimba_secret_token,
             'sms_nimba_sender_name': self.nimba_sender_name,
+            'sms_nimba_webhook_secret': self.nimba_webhook_secret,
         })
 
         # Close the wizard

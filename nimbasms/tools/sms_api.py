@@ -41,13 +41,13 @@ class SmsApiNimba(SmsApiBase):
         try:
             parsed = phonenumbers.parse(number, default_country)
             if not phonenumbers.is_valid_number(parsed):
-                _logger.warning(f"Invalid phone number: {number}")
+                _logger.warning("Invalid phone number: sent as entered")
                 return number
             # Format to E.164 and remove the '+' prefix
             formatted = phonenumbers.format_number(parsed, phonenumbers.PhoneNumberFormat.E164)
             return formatted.lstrip('+')
-        except NumberParseException as e:
-            _logger.warning(f"Error parsing phone number {number}: {str(e)}")
+        except NumberParseException:
+            _logger.warning("Unreadable phone number: sent as entered")
             return number
 
     def _send_sms_batch(self, messages, delivery_reports_url=False):

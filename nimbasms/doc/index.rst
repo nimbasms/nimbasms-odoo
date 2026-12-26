@@ -89,9 +89,11 @@ Setup:
 1. Get your webhook URL: ``https://your-odoo-domain.com/sms/webhook/nimba``
 2. Log in to https://www.nimbasms.com
 3. Navigate to **API → Webhooks**
-4. Enter your webhook URL and save
+4. Enter your webhook URL, save and copy the webhook secret
+5. In Odoo, paste it into **Settings → SMS → Manage Account → Webhook Secret**
 
-**Note**: Webhooks work automatically across all databases in multi-tenant setups.
+**Note**: Without a webhook secret, every delivery report is refused. With several
+databases, give each one its own domain (``dbfilter``) and its own webhook URL.
 
 Requirements
 ------------

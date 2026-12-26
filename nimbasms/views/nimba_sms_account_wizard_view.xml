@@ -29,6 +29,10 @@
                             <field name="nimba_sender_name"
                                    placeholder="e.g., MYAPP or 12345"
                                    required="1"/>
+
+                            <field name="nimba_webhook_secret"
+                                   password="True"
+                                   placeholder="Required for delivery reports"/>
                         </group>
                     </group>
 

@@ -157,13 +157,29 @@ Webhooks enable real-time delivery status updates from Nimba SMS to Odoo.
    - Log in to [Nimba SMS Portal](https://portal.nimbasms.com)
    - Navigate to **API → Webhooks**
    - Enter your webhook URL
-   - Click **Save**
+   - Click **Save**, then copy the **webhook secret**
 
-3. **Verify**
+3. **Configure Odoo**
+   - Go to **Settings → SMS → Nimba SMS → Manage Account**
+   - Paste it into **Webhook Secret** and save
+
+   If your Nimba SMS account does not show a secret yet, choose a long random
+   value, enter it in Odoo and append `?secret=<value>` to the webhook URL.
+
+4. **Verify**
    - Send a test SMS from Odoo
    - Check that the status updates to "Sent" after delivery
 
-**Note**: Webhooks work automatically across all databases in multi-tenant setups.
+**Without a webhook secret, every delivery report is refused.**
+
+**Several databases**: a report updates only the database that answers on the URL's
+domain. Give each database its own domain with Odoo's `dbfilter` option.
+
+### Upgrading to 3.0
+
+- Enter the webhook secret in **Manage Account**: unsigned reports are now refused.
+- A single URL no longer updates every database of the server: register one URL
+  per database.
 
 ## Troubleshooting
 
@@ -206,7 +222,8 @@ The module auto-formats numbers when possible, but explicit international format
 1. **Verify URL is accessible** - Test from outside your network
 2. **Check webhook is configured** in Nimba SMS dashboard
 3. **Ensure HTTPS** is enabled in production (required for security)
-4. **Check Odoo logs** for webhook-related errors
+4. **Check the webhook secret** in Manage Account: a `401` answer means it is missing or wrong
+5. **Check Odoo logs** for webhook-related errors
 
 ## Support
 

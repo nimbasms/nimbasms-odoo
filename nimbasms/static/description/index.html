@@ -174,10 +174,11 @@ pip install nimbasms phonenumbers
                 <li>Get your webhook URL: <code>https://your-odoo-domain.com/sms/webhook/nimba</code></li>
                 <li>Log in to <a href="https://www.nimbasms.com" target="_blank">Nimba SMS Portal</a></li>
                 <li>Navigate to <strong>API → Webhooks</strong> or check <a href="https://developers.nimbasms.com" target="_blank">developers.nimbasms.com</a> for documentation</li>
-                <li>Enter your webhook URL and save</li>
+                <li>Enter your webhook URL, save and copy the webhook secret</li>
+                <li>In Odoo, paste it into <strong>Settings → SMS → Manage Account → Webhook Secret</strong></li>
             </ol>
             
-            <p><strong>Note:</strong> Webhooks work automatically across all databases in multi-tenant setups.</p>
+            <p><strong>Note:</strong> Without a webhook secret, every delivery report is refused. With several databases, give each one its own domain and its own webhook URL.</p>
         </div>
 
         <div class="section">
